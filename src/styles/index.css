@@ -1,0 +1,92 @@
+@import 'tailwindcss';
+
+/*
+ * Identidad visual centralizada (propuesta inicial, ver AGENTE.md §4.1).
+ * Cambiar un color aquí lo actualiza en todo el sitio.
+ *   brand-600  #1261A0  Azul corporativo
+ *   ink        #0F2742  Azul oscuro
+ *   muted      #64748B  Gris
+ *   surface    #F1F5F9  Gris claro
+ */
+@theme {
+  --color-brand-50: #eef6fc;
+  --color-brand-100: #d6e9f7;
+  --color-brand-200: #aed2ee;
+  --color-brand-300: #7bb5e2;
+  --color-brand-400: #3f8fcc;
+  --color-brand-500: #1a73b8;
+  --color-brand-600: #1261a0;
+  --color-brand-700: #0e4f84;
+  --color-brand-800: #0d3f68;
+  --color-ink: #0f2742;
+  --color-ink-light: #173a5e;
+  --color-muted: #64748b;
+  --color-surface: #f1f5f9;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #1da851;
+
+  --font-sans:
+    'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(15 39 66 / 0.04), 0 8px 24px -8px rgb(15 39 66 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(15 39 66 / 0.06), 0 20px 40px -12px rgb(15 39 66 / 0.22);
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-ping-soft: ping-soft 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes ping-soft {
+    0% {
+      transform: scale(1);
+      opacity: 0.5;
+    }
+    75%,
+    100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Compensa el header fijo al navegar por anclas. */
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
