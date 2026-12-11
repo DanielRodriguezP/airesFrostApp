@@ -17,7 +17,7 @@ export function WhatsAppButton() {
       {/* Tooltip de invitación: visible al pasar el cursor o con foco de teclado. */}
       <span
         aria-hidden="true"
-        className="pointer-events-none mr-3 hidden translate-x-2 rounded-xl bg-white px-4 py-2.5 text-sm font-medium whitespace-nowrap text-ink opacity-0 shadow-lift ring-1 ring-slate-100 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 sm:block"
+        className="pointer-events-none mr-3 hidden translate-x-2 rounded-full bg-white px-4 py-2.5 text-sm font-medium whitespace-nowrap text-ink opacity-0 shadow-lift ring-1 ring-ink/10 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 sm:block"
       >
         ¿Hablamos? <span className="text-muted">Escríbenos</span>
       </span>

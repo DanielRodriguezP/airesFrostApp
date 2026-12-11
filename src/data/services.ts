@@ -3,7 +3,6 @@ import type { SectionHeading, Service } from '../types'
 
 /** Textos de la sección Servicios (contenido demostrativo, editable). */
 export const servicesHeading: SectionHeading = {
-  eyebrow: 'Servicios',
   title: 'Acompañamiento técnico para tu equipo',
   description:
     'Desde la elección del sistema hasta su mantenimiento: cuéntanos qué necesitas y revisamos las condiciones de tu espacio.',

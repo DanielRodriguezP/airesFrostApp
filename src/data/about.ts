@@ -8,7 +8,6 @@ import { aboutInstallationPhoto, aboutRooftopPhoto } from './photos'
  */
 export const aboutContent: AboutContent = {
   heading: {
-    eyebrow: 'Nosotros',
     title: 'Climatización pensada para cada espacio',
     description:
       'En Aires Frost ofrecemos asesoría, instalación y mantenimiento de sistemas de aire acondicionado para hogares, empresas e industria.',

@@ -1,38 +1,58 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/fredoka';
+@import '@fontsource-variable/figtree';
 
 /*
- * Identidad visual centralizada (propuesta inicial, ver AGENTE.md §4.1).
- * Cambiar un color aquí lo actualiza en todo el sitio.
- *   brand-600  #1261A0  Azul corporativo
- *   ink        #0F2742  Azul oscuro
- *   muted      #64748B  Gris
- *   surface    #F1F5F9  Gris claro
+ * Identidad visual centralizada. Cambiar un valor aquí actualiza todo el sitio.
+ *
+ * Colores corporativos:
+ *   brand-500  #08B2F9  Azul principal   (acentos, relieves, fondos decorativos)
+ *   brand-600  #0574DA  Azul secundario  (botones y enlaces: con texto blanco tiene contraste 4.6:1)
+ *   white      #FFFFFF  Blanco
+ *   surface    #E8EEF3  Gris claro       (fondos de sección)
+ *
+ * Derivados (no vienen en la paleta, pero hacen falta para que el texto sea legible):
+ *   ink        Azul muy oscuro para títulos, texto y secciones oscuras (tono del azul secundario)
+ *   muted      Gris azulado para texto secundario (contraste 4.6:1 sobre surface)
+ *   brand-50…400 y 700…800  Escala generada a partir de los dos azules
+ *
+ * El #08B2F9 no se usa como color de texto sobre blanco (contraste 2.4:1): solo como acento
+ * o como texto sobre fondos oscuros (contraste 6:1 sobre ink).
  */
 @theme {
-  --color-brand-50: #eef6fc;
-  --color-brand-100: #d6e9f7;
-  --color-brand-200: #aed2ee;
-  --color-brand-300: #7bb5e2;
-  --color-brand-400: #3f8fcc;
-  --color-brand-500: #1a73b8;
-  --color-brand-600: #1261a0;
-  --color-brand-700: #0e4f84;
-  --color-brand-800: #0d3f68;
-  --color-ink: #0f2742;
-  --color-ink-light: #173a5e;
-  --color-muted: #64748b;
-  --color-surface: #f1f5f9;
+  --color-brand-50: #eaf8fe;
+  --color-brand-100: #d2f1fe;
+  --color-brand-200: #a5e4fd;
+  --color-brand-300: #6dd3fb;
+  --color-brand-400: #3bc4fa;
+  --color-brand-500: #08b2f9;
+  --color-brand-600: #0574da;
+  --color-brand-700: #0460b8;
+  --color-brand-800: #064b92;
+  --color-ink: #08294a;
+  --color-ink-light: #0e3d6b;
+  --color-muted: #566a80;
+  --color-surface: #e8eef3;
   --color-whatsapp: #25d366;
   --color-whatsapp-dark: #1da851;
 
+  /* Títulos: formas redondeadas, en línea con la tipografía del logotipo. Texto: Figtree. */
+  --font-display: 'Fredoka Variable', 'Nunito', ui-rounded, system-ui, sans-serif;
   --font-sans:
-    'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Figtree Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
     sans-serif;
 
-  --shadow-soft: 0 1px 2px rgb(15 39 66 / 0.04), 0 8px 24px -8px rgb(15 39 66 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(15 39 66 / 0.06), 0 20px 40px -12px rgb(15 39 66 / 0.22);
+  /* Sombras con tinte azul en lugar de gris neutro. */
+  --shadow-soft: 0 1px 2px rgb(5 116 218 / 0.06), 0 10px 28px -10px rgb(5 116 218 / 0.2);
+  --shadow-lift: 0 2px 4px rgb(5 116 218 / 0.08), 0 26px 50px -18px rgb(8 41 74 / 0.32);
 
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-reveal: reveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-drift: drift 26s ease-in-out infinite alternate;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out -3.5s infinite;
+  --animate-wave: wave 24s linear infinite;
+  --animate-wave-slow: wave 40s linear infinite reverse;
   --animate-ping-soft: ping-soft 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
 
   @keyframes fade-up {
@@ -43,6 +63,48 @@
     to {
       opacity: 1;
       transform: translateY(0);
+    }
+  }
+
+  /* La fotografía principal se descubre de abajo hacia arriba al cargar la página. */
+  @keyframes reveal {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  /* Paneo lento sobre la imagen (efecto "Ken Burns"). Usa scale/translate para no chocar con transform. */
+  @keyframes drift {
+    from {
+      scale: 1.03;
+      translate: 0 0;
+    }
+    to {
+      scale: 1.13;
+      translate: -2.5% -2%;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -10px;
+    }
+  }
+
+  /* El ancho del SVG es el doble del visible y el patrón se repite: el bucle no tiene saltos. */
+  @keyframes wave {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
     }
   }
 
@@ -72,8 +134,21 @@
     overflow-x: hidden;
   }
 
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+
+  /* #0574DA sobre blanco y gris claro; en secciones oscuras se usa un azul más claro. */
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand-500;
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+
+  .on-dark :focus-visible {
+    @apply outline-brand-300;
   }
 
   @media (prefers-reduced-motion: reduce) {

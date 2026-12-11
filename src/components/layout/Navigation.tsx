@@ -23,10 +23,10 @@ export function Navigation({ items, activeId, layout, onNavigate }: NavigationPr
               aria-current={isActive ? 'location' : undefined}
               className={
                 isDesktop
-                  ? `relative rounded-lg px-2 py-2 whitespace-nowrap xl:px-3 text-sm font-medium transition-colors after:absolute after:inset-x-2 xl:after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:origin-left after:rounded-full after:bg-brand-600 after:transition-transform after:duration-300 hover:text-brand-700 ${
-                      isActive ? 'text-brand-700 after:scale-x-100' : 'text-slate-600 after:scale-x-0'
+                  ? `relative rounded-full px-2 py-2 whitespace-nowrap xl:px-3 text-sm font-medium transition-colors after:absolute after:inset-x-2 xl:after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:origin-left after:rounded-full after:bg-brand-500 after:transition-transform after:duration-300 hover:text-brand-700 ${
+                      isActive ? 'text-brand-700 after:scale-x-100' : 'text-ink/75 after:scale-x-0'
                     }`
-                  : `flex min-h-12 items-center rounded-xl px-4 text-base font-medium transition-colors ${
+                  : `flex min-h-12 items-center rounded-full px-5 text-base font-medium transition-colors ${
                       isActive ? 'bg-brand-50 text-brand-700' : 'text-ink hover:bg-surface'
                     }`
               }

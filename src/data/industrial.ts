@@ -5,7 +5,6 @@ import type { IndustrialContent } from '../types'
 /** Contenido de la sección Industrial (demostrativo, editable). */
 export const industrialContent: IndustrialContent = {
   heading: {
-    eyebrow: 'Industria y gran superficie',
     title: 'Ingeniería de clima para operaciones exigentes',
     description:
       'Planteamos soluciones de climatización, ventilación y extracción para empresas, industrias y proyectos comerciales, a partir de las condiciones de cada instalación.',

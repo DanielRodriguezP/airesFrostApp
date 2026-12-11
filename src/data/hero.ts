@@ -1,13 +1,8 @@
 import { Building2, Factory, House } from 'lucide-react'
-import heroImage1600 from '../assets/images/hero-technician-1600.jpg'
-import heroImage900 from '../assets/images/hero-technician-900.jpg'
+import heroImage from '../assets/images/hero-technician-900.jpeg'
 import type { HeroContent } from '../types'
 
-/**
- * Contenido del Hero (demostrativo, autorizado por el propietario).
- * Fotografía ilustrativa: Unsplash (@jmuniz), licencia Unsplash.
- * Reemplazar por fotografías reales de la empresa cuando estén disponibles.
- */
+/** Contenido del Hero (textos demostrativos, pendientes de validación por el propietario). */
 export const heroContent: HeroContent = {
   eyebrow: 'Climatización en Medellín y Antioquia',
   title: 'El clima perfecto',
@@ -23,11 +18,11 @@ export const heroContent: HeroContent = {
   ],
   highlights: ['Asesoría técnica', 'Instalación', 'Mantenimiento'],
   image: {
-    src: heroImage1600,
-    srcSet: `${heroImage900} 900w, ${heroImage1600} 1600w`,
-    width: 1600,
-    height: 1067,
-    alt: 'Técnico conectando una manguera de servicio a la unidad condensadora de un sistema de aire acondicionado',
+    src: heroImage,
+    srcSet: `${heroImage} 1200w`,
+    width: 1200,
+    height: 1600,
+    alt: 'Técnico sobre una escalera trabajando con un cilindro de gas refrigerante bajo el techo de una instalación',
   },
   imageBadge: {
     title: 'Asesoría para cada proyecto',

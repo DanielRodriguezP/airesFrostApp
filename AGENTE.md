@@ -118,23 +118,44 @@ La página debe tener una apariencia corporativa premium.
 
 La identidad visual debe estar inspirada en empresas profesionales de climatización, ingeniería HVAC y soluciones tecnológicas.
 
-Colores principales:
+Colores corporativos (definidos por el propietario):
 
-- Azul corporativo: #1261A0.
+- Azul principal: #08B2F9.
+- Azul secundario: #0574DA.
 - Blanco: #FFFFFF.
-- Gris: #64748B.
-- Azul oscuro: #0F2742.
-- Gris claro: #F1F5F9.
+- Gris claro: #E8EEF3.
 
-Estos colores son una propuesta inicial y deben centralizarse para facilitar modificaciones.
+Se centralizan como tokens en `src/styles/index.css` (`brand-500` = azul principal, `brand-600` = azul secundario, `surface` = gris claro).
+
+Reglas de uso (por contraste, WCAG AA):
+
+- El #08B2F9 NO se usa como color de texto sobre blanco ni como fondo de texto blanco (contraste 2.4:1). Es el color de acento: relieves, bloques decorativos, subrayados, y texto sobre fondos oscuros.
+- El #0574DA es el color de botones y enlaces (texto blanco sobre él: 4.6:1).
+- Colores derivados, no incluidos en la paleta pero necesarios: `ink` (azul muy oscuro, #08294A) para títulos, texto y las secciones oscuras (Industrial y pie de página); `muted` (#566A80) para texto secundario; y la escala `brand-50…400`, `700…800`.
+
+## 4.1.1. Tipografía, logotipo y motivo gráfico
+
+- Títulos: Fredoka (formas redondeadas, en línea con el logotipo). Texto: Figtree. Ambas autoalojadas con `@fontsource-variable` (sin peticiones a terceros).
+- Logotipo: `src/assets/images/logo.jpeg` es el original; `logo-header.jpg` es la versión recortada y optimizada que usa `Logo.tsx`. Tiene fondo blanco, por eso en el pie se muestra dentro de una pastilla blanca. El favicon (`public/favicon.png`) sale del mismo logotipo.
+- Motivo: las ondas de aire del logotipo (`WaveDivider`) separan el Hero y el pie de página. Formas con esquinas opuestas muy redondeadas para las fotografías principales; botones en forma de pastilla.
+- Evitar: etiquetas en mayúsculas sobre los títulos, numeración que no sea una secuencia real, flechas "→" en enlaces y resaltar una palabra del título con otro color.
+
+## 4.1.2. Movimiento
+
+El movimiento se limita a las imágenes y respeta `prefers-reduced-motion` (se desactiva por completo):
+
+- Hero: la fotografía se revela al cargar y hace un paneo lento; la tarjeta flotante se mece.
+- Tarjetas de Sistemas, y fotografías de Nosotros: parallax suave con el scroll (`MotionImage` + `lib/parallax.ts`, un solo listener para todas) y zoom al pasar el cursor.
+- Industrial: paneo lento. Nosotros: las dos fotografías flotan a distinto ritmo.
+- No añadir animaciones de entrada a cada sección o tarjeta.
 
 ## 4.2. Características visuales
 
 Utilizar:
 
-- Fondos blancos y tonos neutros.
+- Fondos blancos y gris claro alternados.
 - Secciones alternadas con fondos claros.
-- Azul corporativo para botones y elementos destacados.
+- Azul secundario para botones y enlaces; azul principal como acento.
 - Tipografía moderna y legible.
 - Fotografías profesionales de equipos e instalaciones.
 - Tarjetas con bordes suaves.
@@ -706,7 +727,8 @@ No requerida.
 
 - Completado: estructura, Header, Hero, Footer y WhatsApp (Fase 1); Sistemas, Servicios e Industrial (Fase 2); Nosotros (Fase 3).
 - Contenido de Nosotros: provisional, pendiente de validación.
-- Fotografías de Sistemas, Industrial y Nosotros: ilustrativas, de Wikimedia Commons; mantener los créditos mientras se usen.
+- Fotografías: las de Hero, Sistemas y Nosotros son fotografías propias de la empresa (sin crédito). Solo la de Industrial es de Wikimedia Commons y conserva su crédito; si se reemplaza, quitar `credit` en `photos.ts`.
+- Rediseño con la paleta corporativa, tipografía, logotipo y movimiento de imágenes: completado (ver 4.1).
 
 ---
 

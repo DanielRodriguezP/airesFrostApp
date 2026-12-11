@@ -1,12 +1,21 @@
 import type { SectionHeading, System } from '../types'
-import { cassettePhoto, ductedPhoto, floorCeilingPhoto, splitPhoto, vrfPhoto } from './photos'
+import {
+  cabinetsPhoto,
+  cassettePhoto,
+  chillerPhoto,
+  ductedPhoto,
+  evaporativePhoto,
+  floorCeilingPhoto,
+  portablePhoto,
+  splitPhoto,
+  vrfPhoto,
+} from './photos'
 
 /** Textos de la sección Sistemas (contenido demostrativo, editable). */
 export const systemsHeading: SectionHeading = {
-  eyebrow: 'Sistemas',
   title: 'Un sistema para cada tipo de espacio',
   description:
-    'La elección depende del área, la distribución y el uso. Estas son las alternativas más habituales para hogares, comercios y edificios.',
+    'La elección depende del área, la distribución y el uso. Estas son las alternativas más habituales para hogares, comercios, edificios e industria.',
 }
 
 /** Catálogo demostrativo: pendiente de validación por el propietario. */
@@ -59,6 +68,46 @@ export const systems: System[] = [
     mainBenefit: 'Mayor capacidad cuando no es posible empotrar el equipo.',
     image: floorCeilingPhoto,
     whatsappMessage: 'Hola, Aires Frost. Quisiera recibir información sobre sistemas de aire acondicionado piso-techo.',
+    active: true,
+  },
+  {
+    id: 'chiller',
+    name: 'Mantenimiento aire acondicionado Chiller',
+    description: 'Enfriador de agua para climatizar grandes edificios y procesos.',
+    applications: ['Edificios corporativos', 'Centros comerciales', 'Plantas industriales'],
+    mainBenefit: 'Climatización centralizada para grandes cargas térmicas.',
+    image: cabinetsPhoto,
+    whatsappMessage: 'Hola, Aires Frost. Quisiera recibir información sobre sistemas de aire acondicionado Chiller.',
+    active: true,
+  },
+  {
+    id: 'evaporativo',
+    name: 'Aire acondicionado Evaporativo',
+    description: 'Refresca el aire haciéndolo pasar por una superficie húmeda.',
+    applications: ['Bodegas', 'Talleres', 'Áreas abiertas'],
+    mainBenefit: 'Refresca espacios amplios y bien ventilados.',
+    image: evaporativePhoto,
+    whatsappMessage: 'Hola, Aires Frost. Quisiera recibir información sobre sistemas de aire acondicionado Evaporativo.',
+    active: true,
+  },
+  {
+    id: 'gabinetes',
+    name: 'Gabinetes eléctricos',
+    description: 'Tableros para el control, la protección y la alimentación de los equipos.',
+    applications: ['Sistemas centrales', 'Plantas industriales', 'Edificios'],
+    mainBenefit: 'Operación y protección ordenadas para cada equipo.',
+    image: chillerPhoto,
+    whatsappMessage: 'Hola, Aires Frost. Quisiera recibir información sobre gabinetes eléctricos.',
+    active: true,
+  },
+  {
+    id: 'portatiles',
+    name: 'Mantenimiento equipos portátiles',
+    description: 'Equipos móviles que se desplazan entre espacios sin instalación fija.',
+    applications: ['Habitaciones', 'Oficinas', 'Usos temporales'],
+    mainBenefit: 'Flexibilidad para climatizar donde se necesita.',
+    image: portablePhoto,
+    whatsappMessage: 'Hola, Aires Frost. Quisiera recibir información sobre equipos portátiles de aire acondicionado.',
     active: true,
   },
 ]

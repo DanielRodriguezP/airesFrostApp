@@ -59,19 +59,19 @@ export function Header() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
         elevated
-          ? 'bg-white/95 shadow-soft backdrop-blur-md'
-          : 'bg-white/70 backdrop-blur-sm'
+          ? 'bg-white shadow-soft'
+          : 'bg-white/80 backdrop-blur-sm'
       }`}
     >
       <a
         href="#contenido"
-        className="sr-only rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50"
+        className="sr-only rounded-full bg-brand-600 px-4 py-2 font-semibold text-white focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50"
       >
         Saltar al contenido
       </a>
 
       <Container className="flex h-16 items-center justify-between gap-4 lg:h-20">
-        <a href="#inicio" aria-label="Aires Frost, ir al inicio" className="rounded-xl" onClick={closeMenu}>
+        <a href="#inicio" aria-label="Aires Frost, ir al inicio" className="rounded-lg" onClick={closeMenu}>
           <Logo />
         </a>
 
@@ -94,7 +94,7 @@ export function Header() {
             aria-expanded={menuOpen}
             aria-controls={MOBILE_MENU_ID}
             aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
-            className="grid size-11 place-items-center rounded-xl text-ink transition-colors hover:bg-surface lg:hidden"
+            className="grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-surface lg:hidden"
           >
             {menuOpen ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}
           </button>

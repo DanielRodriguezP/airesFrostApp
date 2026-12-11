@@ -69,25 +69,26 @@ export interface HeroContent {
   imageBadge: { title: string; description: string }
 }
 
-/** Fotografía de catálogo con su atribución (exigida por las licencias CC). */
+/** Fotografía de catálogo; las de terceros incluyen la atribución que exigen las licencias CC. */
 export interface Photo {
   src: string
   srcSet: string
   width: number
   height: number
   alt: string
-  credit: PhotoCredit
+  /** Solo las fotografías de terceros llevan crédito; las propias de la empresa no. */
+  credit?: PhotoCredit
 }
 
 export interface PhotoCredit {
   author: string
   license: string
-  licenseUrl: string
+  /** Ausente en obras de dominio público. */
+  licenseUrl?: string
   sourceUrl: string
 }
 
 export interface SectionHeading {
-  eyebrow: string
   title: string
   description: string
 }

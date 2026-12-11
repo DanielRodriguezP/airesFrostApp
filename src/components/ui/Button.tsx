@@ -16,13 +16,10 @@ interface ButtonProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'cla
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary:
-    'bg-brand-600 text-white shadow-soft hover:bg-brand-700 hover:shadow-lift active:bg-brand-800',
-  secondary:
-    'bg-white text-ink ring-1 ring-inset ring-slate-300 hover:ring-brand-600 hover:text-brand-700 hover:bg-brand-50',
-  whatsapp:
-    'bg-whatsapp text-white shadow-soft hover:bg-whatsapp-dark hover:shadow-lift',
-  ghostLight: 'bg-white/10 text-white ring-1 ring-inset ring-white/25 hover:bg-white/20',
+  primary: 'bg-brand-600 text-white shadow-soft hover:bg-brand-700 hover:shadow-lift active:bg-brand-800',
+  secondary: 'bg-white text-ink ring-1 ring-inset ring-ink/15 hover:bg-brand-50 hover:text-brand-700 hover:ring-brand-600',
+  whatsapp: 'bg-whatsapp text-white shadow-soft hover:bg-whatsapp-dark hover:shadow-lift',
+  ghostLight: 'bg-white/10 text-white ring-1 ring-inset ring-white/30 hover:bg-white/20',
 }
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -49,7 +46,7 @@ export function Button({
     <a
       href={href}
       {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
-      className={`inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 ${variantClasses[variant]} ${sizeClasses[size]} ${fullWidth ? 'w-full' : ''} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-full font-semibold transition duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 ${variantClasses[variant]} ${sizeClasses[size]} ${fullWidth ? 'w-full' : ''} ${className}`}
       {...rest}
     >
       {icon}
